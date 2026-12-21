@@ -32,3 +32,7 @@ alias dc='docker-compose'
 alias ocaml='rlwrap ocaml'
 
 alias mu='killall afplay'
+
+# Keep the Mac awake with the lid closed (awake), or let it sleep again (sleepy)
+alias awake='sudo pmset -a disablesleep 1 && pmset -g | grep SleepDisabled'
+alias sleepy='sudo pmset -a disablesleep 0 && pmset -g | grep SleepDisabled'
