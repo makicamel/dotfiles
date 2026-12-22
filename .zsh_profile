@@ -61,3 +61,17 @@ cow() {
   dir=$(git worktree list | peco | awk '{print $1}')
   [ -n "$dir" ] && cd "$dir"
 }
+
+# Serve a directory over HTTP: serve [dir] [port], or serve [port] for the current directory
+serve() {
+  local dir="${1:-.}" port="${2:-8000}"
+  if [[ "$1" =~ ^[0-9]+$ && ! -d "$1" ]]; then
+    dir="." port="$1"
+  fi
+  if [[ ! -d "$dir" ]]; then
+    echo "serve: no such directory: $dir" >&2
+    return 1
+  fi
+  echo "http://localhost:${port}/"
+  ruby -run -e httpd "$dir" -p "$port"
+}
