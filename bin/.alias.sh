@@ -36,3 +36,5 @@ alias mu='killall afplay'
 # Keep the Mac awake with the lid closed (awake), or let it sleep again (sleepy)
 alias awake='sudo pmset -a disablesleep 1 && pmset -g | grep SleepDisabled'
 alias sleepy='sudo pmset -a disablesleep 0 && pmset -g | grep SleepDisabled'
+
+alias megane='even-terminal start --provider claude --tailscale --verbose --log-level debug'
